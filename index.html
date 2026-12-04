@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shelf – Fatiados Curados</title>
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shelf">
+<meta name="theme-color" content="#1d1d1b">
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mut:#6b6a64;--line:#e4e2da;--y:#e8b800;--yb:#fff6cc;--o:#ee7a1c;--ob:#ffe6d1;--rb:#fde0df;--track:rgba(0,0,0,.12)}
 html[data-theme=dark]{--bg:#161614;--card:#222220;--ink:#f1f0ea;--mut:#a3a29a;--line:#34332f;--yb:#3a3210;--ob:#3d2512;--rb:#451b1b;--track:rgba(255,255,255,.16);color-scheme:dark}
@@ -144,6 +150,7 @@ fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status
   DATA=(d.rows||[]).map(clean);updatedAt=d.updated||null;showUpd();render();
 }).catch(()=>{showUpd('Não consegui carregar os dados. Tente atualizar a página.');render()});
 render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
 </html>
