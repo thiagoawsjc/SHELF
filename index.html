@@ -31,6 +31,7 @@ input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(
 .lbl{font-size:12px;color:var(--mut)}
 .chips{display:flex;gap:6px;margin-top:8px}
 .chip{flex:1;text-align:center;padding:9px 2px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;cursor:pointer;user-select:none}
+.chip small{display:block;font-size:12px;font-weight:700;margin-top:2px;opacity:.9}
 .chip.on{border-color:var(--ink);font-weight:600}
 .legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);margin-top:8px}
 .legend i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,hsl(0,75%,45%),hsl(40,80%,48%),hsl(80,70%,42%),hsl(120,60%,38%))}
@@ -105,7 +106,13 @@ function filterRows(text,shelf){
   const t=norm(text.trim()), sy=shelf==='all'||shelf==='y', so=shelf==='all'||shelf==='o', sr=shelf==='all'||shelf==='r';
   return DATA.filter(r=>(!t||norm(r.name+' '+r.code).includes(t))&&((sy&&r.yq>0)||(so&&r.oq>0)||(sr&&r.rq>0)));
 }
+function chipTotals(){
+  const f=k=>DATA.reduce((a,r)=>a+(+r[k]||0),0),t={y:f('yq'),o:f('oq'),r:f('rq')};t.all=t.y+t.o+t.r;
+  const L={all:'Todos',y:'🟡 Amarelo',o:'🟠 Laranja',r:'🔴 Vermelho'};
+  document.querySelectorAll('#shelf .chip').forEach(c=>{const v=c.dataset.v;c.innerHTML=L[v]+'<small>'+t[v].toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' kg</small>'});
+}
 function render(){
+  chipTotals();
   document.querySelectorAll('#shelf .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===shelf));
   const sy=shelf==='all'||shelf==='y', so=shelf==='all'||shelf==='o', sr=shelf==='all'||shelf==='r';
   const rows=filterRows($('q').value,shelf);
