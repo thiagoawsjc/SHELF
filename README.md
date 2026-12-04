@@ -1,4 +1,4 @@
-# Shelf — Fatiados Curados
+# Shelf Life
 
 Painel de validade (shelf) dos fatiados curados: tabela com quilos e validade dos shelfs
 🟡 amarelo (33% a 60%) e 🟠 laranja (60,1% a 80%), com busca, ordenação por coluna e
